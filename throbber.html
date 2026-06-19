@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Loading Spinner</title>
+  <style>
+    /* Reset and page centering layout */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* 1. Continuous 360-degree rotation of the container */
+    .google-spinner {
+      animation: rotate 2s linear infinite;
+      width: 50px;
+      height: 50px;
+    }
+
+    /* 2. Morphing line stroke and color cycling */
+    .spinner-circle {
+      stroke: #4285F4; /* Default Google Blue */
+      stroke-linecap: round;
+      animation: dash 1.5s ease-in-out infinite, colors 5.6s ease-in-out infinite;
+    }
+
+    /* Container rotation keyframe */
+    @keyframes rotate {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Morphing arc (stretches and contracts line) keyframe */
+    @keyframes dash {
+      0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+      }
+      100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+      }
+    }
+
+    /* Seamless color switching between official Google brand colors */
+    @keyframes colors {
+      0%, 100% { stroke: #4285F4; } /* Blue */
+      25%          { stroke: #DE4032; } /* Red */
+      50%          { stroke: #F4B400; } /* Yellow */
+      75%          { stroke: #0F9D58; } /* Green */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Spinner SVG Object -->
+  <svg class="google-spinner" viewBox="0 0 50 50">
+    <circle class="spinner-circle" cx="25" cy="25" r="20" fill="none" stroke-width="5" stroke-miterlimit="10"/>
+  </svg>
+
+</body>
+</html>
